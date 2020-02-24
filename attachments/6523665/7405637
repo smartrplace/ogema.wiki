@@ -1,0 +1,109 @@
+allow { [org.osgi.service.condpermadmin.BundleLocationCondition "reference:*"] (java.security.AllPermission) } "dev"
+# basic package imports
+allow { (org.osgi.framework.PackagePermission "org.osgi.*" "import") (org.osgi.framework.PackagePermission "javax.*" "import") (org.osgi.framework.PackagePermission "org.slf4j" "import") (org.osgi.framework.PackagePermission "org.xml.*" "import") (org.osgi.framework.PackagePermission "org.w3c.*" "import") } "basic import rights"
+allow { (org.osgi.framework.PackagePermission "org.ogema.core.*" "import") (org.osgi.framework.PackagePermission "org.joda.time" "import") } "basic import rights ogema"
+allow { (java.util.PropertyPermission "org.apache.felix.*" "read") } "felix property access"
+#
+# all permissions for permission admin
+allow { [org.osgi.service.condpermadmin.BundleLocationCondition "file:./bin/ogema/org.ogema.ref-impl.permission-admin-*"] (java.security.AllPermission) } "permission-admin"
+# user rights proxies:
+allow { [org.osgi.service.condpermadmin.BundleLocationCondition "file:./ogema/users/*"] (org.osgi.framework.PackagePermission "org.ogema.accesscontrol" "import") (org.osgi.framework.PackagePermission "org.osgi.*" "import") (org.osgi.framework.ServicePermission "org.ogema.accesscontrol.UserRightsProxy" "register") (org.osgi.framework.ServicePermission "org.ogema.core.application.Application" "register") (org.osgi.framework.ServicePermission "org.ogema.accesscontrol.PermissionManager" "get")} "all users"
+#
+# system bundle / osgi framework
+allow { [org.osgi.service.condpermadmin.BundleLocationCondition "file:./bin/system/*"] (java.security.AllPermission)} "system-bundles"
+allow { [org.osgi.service.condpermadmin.BundleLocationCondition "file:./bin/osgi/*"] (java.security.AllPermission) } "osgi-services"
+#
+allow { [org.osgi.service.condpermadmin.BundleLocationCondition "file:./bin/logging/*"] (java.security.AllPermission) } "logging"
+allow { [org.osgi.service.condpermadmin.BundleLocationCondition "file:./bin/wicket/*"] (java.security.AllPermission) } "wicket"
+allow { [org.osgi.service.condpermadmin.BundleLocationCondition "file:./bin/jackson/*"] (java.security.AllPermission) } "jackson"
+allow { [org.osgi.service.condpermadmin.BundleLocationCondition "file:./bin/felix-webconsole/*"] (java.security.AllPermission) } "webconsole"
+allow { [org.osgi.service.condpermadmin.BundleLocationCondition "file:./bin/ogema/*"] (java.security.AllPermission) } "ogema framework"
+#
+# libraries
+allow { [org.osgi.service.condpermadmin.BundleLocationCondition "file:./bin/lib/*"] (org.osgi.framework.PackagePermission "*" "import,exportonly") } "libs"
+allow { [org.osgi.service.condpermadmin.BundleLocationCondition "file:./bin/lib/org.apache.httpcomponents.httpclient-osgi-*"] (org.osgi.framework.ServicePermission "org.osgi.service.cm.ManagedServiceFactory" "register") (org.osgi.framework.ServicePermission "org.apache.http.osgi.services.HttpClientBuilderFactory" "register") } "apache httpclient osgi"
+# needed for security checks? -- is not checked by Felix but required with Equinox
+allow { [org.osgi.service.condpermadmin.BundleLocationCondition "file:./bin/apps/*"] (java.lang.RuntimePermission "getProtectionDomain") } "security"
+# additional wicket-related permissions for apps with wicket UI ... use wicket & say good-bye to security?
+allow { [org.osgi.service.condpermadmin.BundleLocationCondition "file:./bin/apps/*"] (java.lang.RuntimePermission "accessDeclaredMembers") (java.lang.reflect.ReflectPermission "suppressAccessChecks") } "apps-wicket-gui-ext"
+# apps allowed imports:
+allow { [org.osgi.service.condpermadmin.BundleLocationCondition "file:./bin/apps/*"] (org.osgi.framework.PackagePermission "org.apache.wicket" "import") (org.osgi.framework.PackagePermission "org.apache.wicket.*" "import") } "app-import-wicket"
+allow { [org.osgi.service.condpermadmin.BundleLocationCondition "file:./bin/apps/*"] (org.osgi.framework.PackagePermission "org.ogema.service.*" "import") } "app-import-ogema-services"
+allow { [org.osgi.service.condpermadmin.BundleLocationCondition "file:./bin/apps/*"] (org.osgi.framework.PackagePermission "org.ogema.tools.*" "import") } "app-import-ogema-tools"
+#
+#
+# individual app permissions
+#
+# put apps that define bunlde permissions into subdir 'trusted'
+allow { [org.osgi.service.condpermadmin.BundleLocationCondition "file:./bin/apps/trusted/*"] (java.security.AllPermission) } "trusted apps"
+#
+# simultated-freezer (all permissions, constrained by local permissions.perm)
+allow { [org.osgi.service.condpermadmin.BundleLocationCondition "file:./bin/apps/org.ogema.apps.simulated-freezer*"] (java.security.AllPermission) } "simulated-freezer"
+
+# coolspace-controller
+allow { [org.osgi.service.condpermadmin.BundleLocationCondition "file:./bin/apps/org.ogema.apps.coolspace-controller*"] (org.ogema.accesscontrol.ResourcePermission "type=org.ogema.model.devices.whitegoods.CoolingDevice" "read,write") } "coolspace-controller"
+# auto-math
+allow { [org.osgi.service.condpermadmin.BundleLocationCondition "file:./bin/apps/org.ogema.experimental.automath-*"] (org.osgi.framework.PackagePermission "org.ogema.automath.model" "exportonly") } "auto-math-export"
+allow { [org.osgi.service.condpermadmin.BundleLocationCondition "file:./bin/apps/org.ogema.experimental.automath-*"] (org.ogema.accesscontrol.ResourcePermission "path=*" "*") } "auto-math-resources"
+# chain-app
+allow { [org.osgi.service.condpermadmin.BundleLocationCondition "file:./bin/apps/org.ogema.apps.multiapp-chain-*"] (java.util.PropertyPermission "chainapps.*" "read") } "chain-app"
+allow { [org.osgi.service.condpermadmin.BundleLocationCondition "file:./bin/apps/org.ogema.apps.multiapp-chain-*"] (org.ogema.accesscontrol.ResourcePermission "path=*" "read,write,create,addsub,activity,delete") } "chain-app-resources"
+# resource-management-gui
+allow { [org.osgi.service.condpermadmin.BundleLocationCondition "file:./bin/apps/org.ogema.apps.ogema-resource-management-gui-*"] (java.util.PropertyPermission "org.ogema.webresourcemanager.*" "read") } "resource-management-gui"
+allow { [org.osgi.service.condpermadmin.BundleLocationCondition "file:./bin/apps/org.ogema.apps.ogema-resource-management-gui-*"] (org.osgi.framework.PackagePermission "*" "exportonly") } "resource-management-gui-export"
+#
+# log-data-visualization
+allow { [org.osgi.service.condpermadmin.BundleLocationCondition "file:./bin/apps/org.ogema.apps.log-data-visualization*"] (org.osgi.framework.PackagePermission "org.codehaus.jackson.*" "import") } "log-data-visualization-imports"
+#
+# standard driver permissions
+allow { [org.osgi.service.condpermadmin.BundleLocationCondition "file:./bin/drivers/*"] (org.osgi.framework.PackagePermission "org.osgi.*" "import") (org.osgi.framework.PackagePermission "org.ogema.model.*" "import") (org.osgi.framework.ServicePermission "org.ogema.core.channelmanager.driverspi.ChannelDriver" "register") } "drivers"
+#
+# coap driver
+allow { [org.osgi.service.condpermadmin.BundleLocationCondition "file:./bin/drivers/org.ogema.drivers.coap-*"] (org.osgi.framework.PackagePermission "com.google.common.*" "import") (org.osgi.framework.PackagePermission "org.apache.*" "import") (org.osgi.framework.PackagePermission "org.ietf.*" "import") (org.osgi.framework.ServicePermission "org.ogema.core.channelmanager.driverspi.ChannelDriver" "register") } "coap-driver"
+#
+# MBus driver
+allow { [org.osgi.service.condpermadmin.BundleLocationCondition "file:./bin/lib/rxtx*"] (org.osgi.framework.PackagePermission "gnu.io" "exportonly") } "rxtx"
+allow { [org.osgi.service.condpermadmin.BundleLocationCondition "file:./bin/lib/jmbus-*"] (org.osgi.framework.PackagePermission "gnu.io" "import") (org.osgi.framework.PackagePermission "org.openmuc.*" "exportonly")} "jmbus"
+allow { [org.osgi.service.condpermadmin.BundleLocationCondition "file:./bin/drivers/org.ogema.drivers.wmbus-*"] (org.osgi.framework.PackagePermission "org.openmuc.*" "import") (org.osgi.framework.PackagePermission "org.openmuc.jmbus" "import") (org.osgi.framework.ServicePermission "org.ogema.core.channelmanager.driverspi.ChannelDriver" "register")} "wireless mbus"
+#
+# Modbus driver
+allow { [org.osgi.service.condpermadmin.BundleLocationCondition "file:./bin/drivers/org.ogema.drivers.modbustcp-*"] (org.osgi.framework.ServicePermission "org.ogema.core.channelmanager.driverspi.ChannelDriver" "register")} "modbus-tcp"
+allow { [org.osgi.service.condpermadmin.BundleLocationCondition "file:./bin/drivers/org.ogema.drivers.modbus*"] (org.osgi.framework.PackagePermission "gnu.io" "import")} "modbus-imports"
+allow { [org.osgi.service.condpermadmin.BundleLocationCondition "file:./bin/drivers/org.ogema.drivers.modbus*"] (org.osgi.framework.PackagePermission "org.ogema.drivers.modbus" "exportonly") (org.osgi.framework.ServicePermission "org.ogema.core.hardwaremanager.HardwareManager" "get")} "modbus-exports"
+#
+# KNX driver (see local permissions)
+allow { [org.osgi.service.condpermadmin.BundleLocationCondition "file:./bin/drivers/org.ogema.drivers.knx-2.*"] (java.security.AllPermission) } "knx-permission"
+allow { [org.osgi.service.condpermadmin.BundleLocationCondition "file:./bin/drivers/org.ogema.drivers.knx-js-gui*"] (java.security.AllPermission) } "knx-js-gui-permissions"
+allow { [org.osgi.service.condpermadmin.BundleLocationCondition "file:./bin/drivers/org.ogema.drivers.knx-wicket-gui*"] (org.osgi.framework.PackagePermission "org.apache.*" "import") (org.osgi.framework.PackagePermission "org.ogema.driver.knxdriver" "import") (org.osgi.framework.PackagePermission "org.ogema.service.webresourcemanager" "import")} "knx-wicket-gui-imports"
+#
+# Xbee driver (see local permissions)
+allow { [org.osgi.service.condpermadmin.BundleLocationCondition "file:./bin/drivers/org.ogema.drivers.xbee-*"] (java.security.AllPermission) } "xbee"
+#
+# generic Xbee driver
+allow { [org.osgi.service.condpermadmin.BundleLocationCondition "file:./bin/drivers/org.ogema.drivers.generic-xbee-zb*"] (org.osgi.framework.ServicePermission "org.ogema.core.application.Application" "register") (org.osgi.framework.ServicePermission "org.ogema.driver.generic_xbee.ShellCommands" "register") (org.osgi.framework.ServicePermission "org.ogema.driverconfig.HLDriverInterface" "register") } "xbee-zb-service"
+allow { [org.osgi.service.condpermadmin.BundleLocationCondition "file:./bin/drivers/org.ogema.drivers.generic-xbee-zb*"] (org.osgi.framework.PackagePermission "org.apache.felix.service.command" "import") (org.osgi.framework.PackagePermission "org.json" "import") (org.osgi.framework.PackagePermission "org.ogema.accesscontrol" "import")  } "xbee-zb-imports"
+allow { [org.osgi.service.condpermadmin.BundleLocationCondition "file:./bin/drivers/org.ogema.drivers.generic-xbee-zb*"] (org.osgi.framework.PackagePermission "org.ogema.driverconfig" "import") } "xbee-zb-exports"
+allow { [org.osgi.service.condpermadmin.BundleLocationCondition "file:./bin/drivers/org.ogema.drivers.generic-xbee-zb*"] (java.util.PropertyPermission "org.ogema.driver.xbee.scannetwork" "read") } "xbee-zb-property-permissions"
+#
+# Generic zigbee
+allow { [org.osgi.service.condpermadmin.BundleLocationCondition "file:./bin/drivers/org.ogema.drivers.generic-zb*"] (org.osgi.framework.ServicePermission "org.ogema.core.application.Application" "register") (org.osgi.framework.ServicePermission "org.ogema.driver.generic_zb.ShellCommands" "register") (org.osgi.framework.ServicePermission "org.ogema.driverconfig.HLDriverInterface" "register")} "zb-service"
+allow { [org.osgi.service.condpermadmin.BundleLocationCondition "file:./bin/drivers/org.ogema.drivers.generic-zb*"] (org.osgi.framework.PackagePermission "org.apache.felix.service.command" "import") (org.osgi.framework.PackagePermission "org.json" "import") (org.osgi.framework.PackagePermission "org.ogema.accesscontrol" "import")  } "zigbee-imports"
+allow { [org.osgi.service.condpermadmin.BundleLocationCondition "file:./bin/drivers/org.ogema.drivers.generic-zb*"] (org.osgi.framework.PackagePermission "org.ogema.driverconfig" "import") } "zigbee-exports"
+allow { [org.osgi.service.condpermadmin.BundleLocationCondition "file:./bin/drivers/org.ogema.drivers.generic-zb*"] (java.util.PropertyPermission "org.ogema.driver.xbee.scannetwork" "read") } "zigbee-property-permissions"
+#
+# homematic:
+# extensive file permissions because of usb4java
+allow { [org.osgi.service.condpermadmin.BundleLocationCondition "file:./bin/drivers/org.ogema.drivers.homematic-*"] (org.osgi.framework.PackagePermission "org.ogema.driverconfig" "import") (org.osgi.framework.PackagePermission "org.usb4java" "import")  (java.io.FilePermission "<<ALL FILES>>" "read,write,delete") (java.lang.RuntimePermission "loadLibrary.*") (java.io.FilePermission "config/javax.usb.properties" "read") (java.util.PropertyPermission "usb4java.*" "read") (java.util.PropertyPermission "java.home" "read") (java.util.PropertyPermission "javax.usb.properties" "read") (java.util.PropertyPermission "os.*" "read") (org.osgi.framework.PackagePermission "org.json" "import") (org.osgi.framework.PackagePermission "org.apache.*" "import") (org.osgi.framework.PackagePermission "org.ogema.accesscontrol" "import") (org.osgi.framework.ServicePermission "org.ogema.core.channelmanager.ChannelAccess" "get") (org.osgi.framework.ServicePermission "org.ogema.core.hardwaremanager.HardwareManager" "get") (org.osgi.framework.ServicePermission "org.ogema.driver.homematic.ShellCommands" "register") (org.osgi.framework.ServicePermission "org.ogema.driverconfig.LLDriverInterface" "register")} "homematic"
+allow { [org.osgi.service.condpermadmin.BundleLocationCondition "file:./bin/drivers/org.ogema.drivers.hm-hl-*"] (org.osgi.framework.PackagePermission "org.apache.*" "import") (org.osgi.framework.PackagePermission "org.json" "import") (org.osgi.framework.ServicePermission "org.ogema.core.application.Application" "register") (org.osgi.framework.ServicePermission "org.ogema.driver.hmhl.ShellCommands" "register") } "homematic-hl"
+#
+#
+#
+# Device configurator
+allow { [org.osgi.service.condpermadmin.BundleLocationCondition "file:./bin/apps/org.ogema.apps.device-configurator*"] (org.osgi.framework.PackagePermission "org.json" "import") (org.osgi.framework.PackagePermission "org.ogema.accesscontrol" "import") } "device-configurator-imports"
+allow { [org.osgi.service.condpermadmin.BundleLocationCondition "file:./bin/apps/org.ogema.apps.device-configurator*"] (org.osgi.framework.PackagePermission "org.ogema.driverconfig" "exportonly") } "device-configurator-exports"
+allow { [org.osgi.service.condpermadmin.BundleLocationCondition "file:./bin/apps/org.ogema.apps.device-configurator*"] (org.osgi.framework.ServicePermission "org.osgi.service.http.HttpService" "get") (org.osgi.framework.ServicePermission "org.ogema.accesscontrol.PermissionManager" "get" )} "device-configurator-services"
+allow { [org.osgi.service.condpermadmin.BundleLocationCondition "file:./bin/apps/org.ogema.apps.device-configurator*"] (org.ogema.accesscontrol.ResourcePermission "path=*" "read,write,addsub,create,delete,activity") } "device-configurator-resources"
+
+#
+# rest permissions
+allow { [org.osgi.service.condpermadmin.BundleLocationCondition "file:./ogema/users/rest/*"] (org.ogema.accesscontrol.ResourcePermission "path=*" "read,write") } "rest-resource-access"
