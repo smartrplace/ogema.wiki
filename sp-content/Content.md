@@ -4,7 +4,7 @@ This is the Smartrplace Community wiki. The wiki was originally developd as XWik
 
 # Directions
 Currently this page does not yet contain a full table of contents but links to important pages from which you should find your way:
-* [OGEMA Evaluation Framework](Experimental/TheOGEMAEvaluationFramework)
+* [OGEMA Evaluation Framework](TheOGEMAEvaluationFramework)
 
 
 # Links

@@ -17,7 +17,7 @@ Welcome to the Ogema Wiki, a wiki dedicated to [OGEMA](http://www.ogema.org). Th
     -   Source Code on Github: <http://github.com/ogema>
 -   [FAQs](FAQs): frequently asked questions
 -   [Release notes](https://github.com/ogema/ogema/wiki/Release_notes)
--   [Pages provided by Smartrplace based on the previous wiki community.ogema-source.net](sp-content/Content)
+-   [Pages provided by Smartrplace based on the previous wiki community.ogema-source.net](Content)
  
 
 OGEMA
