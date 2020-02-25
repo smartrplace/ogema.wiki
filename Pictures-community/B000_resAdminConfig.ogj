@@ -1,0 +1,309 @@
+{
+  "@type" : "Resource",
+  "name" : "resAdminConfig",
+  "type" : "org.smartrplace.resadmin.config.ResAdminConfig",
+  "path" : "resAdminConfig",
+  "decorating" : false,
+  "active" : true,
+  "referencing" : false,
+  "subresources" : [ {
+    "StringResource" : {
+      "value" : "sampleName",
+      "name" : "name",
+      "type" : "org.ogema.core.model.simple.StringResource",
+      "path" : "resAdminConfig/name",
+      "decorating" : false,
+      "active" : true,
+      "referencing" : false,
+      "subresources" : [ ]
+    }
+  }, {
+    "ResourceList" : {
+      "name" : "configList",
+      "type" : "org.ogema.core.model.ResourceList",
+      "path" : "resAdminConfig/configList",
+      "decorating" : false,
+      "active" : true,
+      "referencing" : false,
+      "elementType" : "org.smartrplace.resadmin.config.BackupConfig",
+      "subresources" : [ {
+        "resource" : {
+          "name" : "configList_1",
+          "type" : "org.smartrplace.resadmin.config.BackupConfig",
+          "path" : "resAdminConfig/configList/configList_1",
+          "decorating" : true,
+          "active" : true,
+          "referencing" : false,
+          "subresources" : [ {
+            "BooleanResource" : {
+              "value" : false,
+              "name" : "backupAllExceptResoucesIncluded",
+              "type" : "org.ogema.core.model.simple.BooleanResource",
+              "path" : "resAdminConfig/configList/configList_1/backupAllExceptResoucesIncluded",
+              "decorating" : false,
+              "active" : true,
+              "referencing" : false,
+              "subresources" : [ ]
+            }
+          }, {
+            "StringResource" : {
+              "value" : "./backup/",
+              "name" : "destinationDirectory",
+              "type" : "org.ogema.core.model.simple.StringResource",
+              "path" : "resAdminConfig/configList/configList_1/destinationDirectory",
+              "decorating" : false,
+              "active" : true,
+              "referencing" : false,
+              "subresources" : [ ]
+            }
+          }, {
+            "BooleanResource" : {
+              "value" : true,
+              "name" : "overwriteExistingBackup",
+              "type" : "org.ogema.core.model.simple.BooleanResource",
+              "path" : "resAdminConfig/configList/configList_1/overwriteExistingBackup",
+              "decorating" : false,
+              "active" : true,
+              "referencing" : false,
+              "subresources" : [ ]
+            }
+          }, {
+            "StringResource" : {
+              "value" : "Standard",
+              "name" : "name",
+              "type" : "org.ogema.core.model.simple.StringResource",
+              "path" : "resAdminConfig/configList/configList_1/name",
+              "decorating" : false,
+              "active" : true,
+              "referencing" : false,
+              "subresources" : [ ]
+            }
+          }, {
+            "resource" : {
+              "name" : "run",
+              "type" : "org.ogema.model.action.BackupAction",
+              "path" : "resAdminConfig/configList/configList_1/run",
+              "decorating" : false,
+              "active" : true,
+              "referencing" : false,
+              "subresources" : [ {
+                "StringResource" : {
+                  "value" : "datalog-resadmin",
+                  "name" : "controllingApplication",
+                  "type" : "org.ogema.core.model.simple.StringResource",
+                  "path" : "resAdminConfig/configList/configList_1/run/controllingApplication",
+                  "decorating" : false,
+                  "active" : true,
+                  "referencing" : false,
+                  "subresources" : [ ]
+                }
+              }, {
+                "resourcelink" : {
+                  "link" : "resAdminConfig/configList/configList_1/name",
+                  "type" : "org.ogema.core.model.simple.StringResource",
+                  "name" : "description"
+                }
+              }, {
+                "BooleanResource" : {
+                  "value" : false,
+                  "name" : "stateControl",
+                  "type" : "org.ogema.core.model.simple.BooleanResource",
+                  "path" : "resAdminConfig/configList/configList_1/run/stateControl",
+                  "decorating" : false,
+                  "active" : true,
+                  "referencing" : false,
+                  "subresources" : [ ]
+                }
+              } ]
+            }
+          }, {
+            "BooleanResource" : {
+              "value" : true,
+              "name" : "includeStandardReferences",
+              "type" : "org.ogema.core.model.simple.BooleanResource",
+              "path" : "resAdminConfig/configList/configList_1/includeStandardReferences",
+              "decorating" : false,
+              "active" : true,
+              "referencing" : false,
+              "subresources" : [ ]
+            }
+          }, {
+            "TimeResource" : {
+              "value" : -1,
+              "name" : "autoBackupInterval",
+              "type" : "org.ogema.core.model.simple.TimeResource",
+              "path" : "resAdminConfig/configList/configList_1/autoBackupInterval",
+              "decorating" : false,
+              "active" : true,
+              "referencing" : false,
+              "subresources" : [ ]
+            }
+          }, {
+            "ResourceList" : {
+              "name" : "topLevelResourcesIncluded",
+              "type" : "org.ogema.core.model.ResourceList",
+              "path" : "resAdminConfig/configList/configList_1/topLevelResourcesIncluded",
+              "decorating" : false,
+              "active" : true,
+              "referencing" : false,
+              "elementType" : "org.ogema.core.model.simple.StringResource",
+              "subresources" : [ {
+                "StringResource" : {
+                  "value" : "resAdminConfig",
+                  "name" : "topLevelResourcesIncluded_0",
+                  "type" : "org.ogema.core.model.simple.StringResource",
+                  "path" : "resAdminConfig/configList/configList_1/topLevelResourcesIncluded/topLevelResourcesIncluded_0",
+                  "decorating" : true,
+                  "active" : true,
+                  "referencing" : false,
+                  "subresources" : [ ]
+                }
+              } ]
+            }
+          }, {
+            "BooleanResource" : {
+              "value" : true,
+              "name" : "writeJSON",
+              "type" : "org.ogema.core.model.simple.BooleanResource",
+              "path" : "resAdminConfig/configList/configList_1/writeJSON",
+              "decorating" : false,
+              "active" : true,
+              "referencing" : false,
+              "subresources" : [ ]
+            }
+          } ]
+        }
+      }, {
+        "resource" : {
+          "name" : "configList_0",
+          "type" : "org.smartrplace.resadmin.config.BackupConfig",
+          "path" : "resAdminConfig/configList/configList_0",
+          "decorating" : true,
+          "active" : true,
+          "referencing" : false,
+          "subresources" : [ {
+            "BooleanResource" : {
+              "value" : true,
+              "name" : "backupAllExceptResoucesIncluded",
+              "type" : "org.ogema.core.model.simple.BooleanResource",
+              "path" : "resAdminConfig/configList/configList_0/backupAllExceptResoucesIncluded",
+              "decorating" : false,
+              "active" : true,
+              "referencing" : false,
+              "subresources" : [ ]
+            }
+          }, {
+            "StringResource" : {
+              "value" : "./data/semabox_01/extBackup/generalBackup",
+              "name" : "destinationDirectory",
+              "type" : "org.ogema.core.model.simple.StringResource",
+              "path" : "resAdminConfig/configList/configList_0/destinationDirectory",
+              "decorating" : false,
+              "active" : true,
+              "referencing" : false,
+              "subresources" : [ ]
+            }
+          }, {
+            "BooleanResource" : {
+              "value" : false,
+              "name" : "overwriteExistingBackup",
+              "type" : "org.ogema.core.model.simple.BooleanResource",
+              "path" : "resAdminConfig/configList/configList_0/overwriteExistingBackup",
+              "decorating" : false,
+              "active" : true,
+              "referencing" : false,
+              "subresources" : [ ]
+            }
+          }, {
+            "StringResource" : {
+              "value" : "DailyBackupToSend",
+              "name" : "name",
+              "type" : "org.ogema.core.model.simple.StringResource",
+              "path" : "resAdminConfig/configList/configList_0/name",
+              "decorating" : false,
+              "active" : true,
+              "referencing" : false,
+              "subresources" : [ ]
+            }
+          }, {
+            "resource" : {
+              "name" : "run",
+              "type" : "org.ogema.model.action.BackupAction",
+              "path" : "resAdminConfig/configList/configList_0/run",
+              "decorating" : false,
+              "active" : true,
+              "referencing" : false,
+              "subresources" : [ {
+                "StringResource" : {
+                  "value" : "",
+                  "name" : "description",
+                  "type" : "org.ogema.core.model.simple.StringResource",
+                  "path" : "resAdminConfig/configList/configList_0/run/description",
+                  "decorating" : false,
+                  "active" : true,
+                  "referencing" : false,
+                  "subresources" : [ ]
+                }
+              }, {
+                "StringResource" : {
+                  "value" : "datalog-resadmin",
+                  "name" : "controllingApplication",
+                  "type" : "org.ogema.core.model.simple.StringResource",
+                  "path" : "resAdminConfig/configList/configList_0/run/controllingApplication",
+                  "decorating" : false,
+                  "active" : true,
+                  "referencing" : false,
+                  "subresources" : [ ]
+                }
+              }, {
+                "BooleanResource" : {
+                  "value" : false,
+                  "name" : "stateControl",
+                  "type" : "org.ogema.core.model.simple.BooleanResource",
+                  "path" : "resAdminConfig/configList/configList_0/run/stateControl",
+                  "decorating" : false,
+                  "active" : true,
+                  "referencing" : false,
+                  "subresources" : [ ]
+                }
+              } ]
+            }
+          }, {
+            "BooleanResource" : {
+              "value" : true,
+              "name" : "includeStandardReferences",
+              "type" : "org.ogema.core.model.simple.BooleanResource",
+              "path" : "resAdminConfig/configList/configList_0/includeStandardReferences",
+              "decorating" : false,
+              "active" : true,
+              "referencing" : false,
+              "subresources" : [ ]
+            }
+          }, {
+            "ResourceList" : {
+              "name" : "topLevelResourcesIncluded",
+              "type" : "org.ogema.core.model.ResourceList",
+              "path" : "resAdminConfig/configList/configList_0/topLevelResourcesIncluded",
+              "decorating" : false,
+              "active" : true,
+              "referencing" : false,
+              "elementType" : "org.ogema.core.model.simple.StringResource",
+              "subresources" : [ ]
+            }
+          }, {
+            "BooleanResource" : {
+              "value" : false,
+              "name" : "writeJSON",
+              "type" : "org.ogema.core.model.simple.BooleanResource",
+              "path" : "resAdminConfig/configList/configList_0/writeJSON",
+              "decorating" : false,
+              "active" : true,
+              "referencing" : false,
+              "subresources" : [ ]
+            }
+          } ]
+        }
+      } ]
+    }
+  } ]
+}
