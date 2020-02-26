@@ -316,7 +316,17 @@ specifying a channel:
 
 `HomeMatic:params NEQ1006648`
 
-Some values may not be writeable with *set*, but must instead be modified as a parameter set with the *putParamset* method defined by the HomeMatic XMLRPC api. This method is available in the driver (as `HomeMaticClient#putParamset`) but not on the OSGi shell.
+Some values may not be writeable with *set*, but must instead be modified as a parameter set with the *putParamset* method. The gogo shell directly supports maps, which is useful here, however some care must be taken to create parameters of the correct type (integers are usually created as Long):
+~~~bash
+g! addcommand "int" ((bundle 0) loadclass java.lang.Integer)
+g! homematicip:putparams 002018A9A7D626:1 VALUES [CONTROL_MODE=(int:valueOf 1)]
+g! homematicip:readvalue 002018A9A7D626:1 SET_POINT_MODE
+1
+g! homematicip:putparams 002018A9A7D626:1 VALUES [CONTROL_MODE=(int:valueOf 0)]
+g! homematicip:readvalue 002018A9A7D626:1 SET_POINT_MODE
+0
+~~~
+This is for the _HEATING\_CLIMATECONTROL\_TRANSCEIVER_ channel on a _HmIP-eTRV-B_ where _CONTROL\_MODE_ is not readable but its value is available in _SET\_POINT\_MODE_.
 
 The channels that have no data points are used for linking to other
 homematic devices. There is also an example in the sample project code
