@@ -260,18 +260,25 @@ MOTIONDETECTOR\_TRANSCEIVER (v2) @ 0009156999C396:1 HMIP-SWDO (v1) @
 0000D3C996014C MAINTENANCE (v1) @ 0000D3C996014C:0 SHUTTER\_CONTACT (v1)
 @ 0000D3C996014C:1</span>
 
-Use <span class="monospace">params &lt;address&gt;</span> to list all
+Use <span class="monospace">params &lt;address&gt;</span> to describe all
 parameter sets for a single device/channel:  
-<span class="wikimodel-verbatim">G! hmip:params 0009156999C396:1
-//\*snip\* - list only VALUES here \[VALUES\] MOTION = {MIN=false,
-OPERATIONS=5, MAX=true, FLAGS=1, ID=MOTION, TYPE=BOOL, DEFAULT=false}
-\[VALUES\] RESET\_MOTION = {MIN=false, OPERATIONS=2, MAX=true, FLAGS=1,
-ID=RESET\_MOTION, TYPE=ACTION, DEFAULT=false} \[VALUES\] ILLUMINATION =
-{MIN=0.0, OPERATIONS=5, MAX=163830.0, FLAGS=1, ID=ILLUMINATION,
-TYPE=FLOAT, DEFAULT=0.0} \[VALUES\] MOTION\_DETECTION\_ACTIVE =
-{MIN=false, OPERATIONS=7, MAX=true, FLAGS=1,
-ID=MOTION\_DETECTION\_ACTIVE, TYPE=BOOL, DEFAULT=true,
-CONTROL=MOTIONDETECTOR\_SMI.INVISIBLE} //\*snip\*</span>
+
+~~~
+G! hmip:params 0009156999C396:1
+//*snip* - list only VALUES here
+[VALUES] MOTION = {MIN=false, OPERATIONS=5, MAX=true, FLAGS=1, ID=MOTION, TYPE=BOOL, DEFAULT=false}
+[VALUES] RESET_MOTION = {MIN=false, OPERATIONS=2, MAX=true, FLAGS=1,ID=RESET\_MOTION, TYPE=ACTION, EFAULT=false} [VALUES] ILLUMINATION = {MIN=0.0, OPERATIONS=5, MAX=163830.0, FLAGS=1, ID=ILLUMINATION, TYPE=FLOAT, DEFAULT=0.0} [VALUES] MOTION_DETECTION_ACTIVE = {MIN=false, OPERATIONS=7, MAX=true, FLAGS=1, ID=MOTION\_DETECTION\_ACTIVE, TYPE=BOOL, DEFAULT=true, CONTROL=MOTIONDETECTOR\_SMI.INVISIBLE}
+~~~
+
+Parameter set values can be read with `hmip:readParams`:
+~~~
+g! homematicip:readParams 002018A9A7D626:1 SERVICE
+TEST_STATUS         0
+OS_VERSION          1.30.1
+APPLICATION_VERSION 1.0.20
+BOOTLOADER_VERSION  1.14.0
+HARDWARE_VERSION    3
+~~~
 
 (<span class="monospace">help</span> lists all available console
 commands)
