@@ -33,12 +33,12 @@ Overview
 
 -   Control of automated and manual evaluation usually is done with the
     <span class="wikilink">[Evaluation-offline-control
-    App](Evaluation%20Offline%20Control%20App/)</span>.
+    App](EvaluationOfflineControlApp/)</span>.
     The documentation how to use the evaluation is found there.
 -   Viewing data logged or collected via OGEMA can be done with several
     tools. There are various variants of the Schedule Viewer like the
     <span class="wikilink">[Timeseries Viewer
-    Expert](Timeseries%20Viewer%20Expert/)</span>.
+    Expert](TimeseriesViewerExpert/)</span>.
     The app <span
     class="wikiexternallink">[fendodb-grafana](https://github.com/smartrplace/fendodb/tree/master/fendodb-grafana)</span>
     can be used to show certain data rows with a defined period relative
@@ -46,17 +46,17 @@ Overview
     generate graphs for publications and presentations usually Python is
     used. See <span class="wikilink">[Analysis of EvaluationProvider
     Results with
-    Python](Analysis%20of%20%28Multi-%29EvaluationProvider%20Results%20with%20Python/)</span>
+    Python](Analysisof%28Multi-%29EvaluationProviderResultswithPython/)</span>
     for details. If Microsoft Excel is used to finalize an evaluation
     calculation this is also sometimes used to generate relevant graphs.
 -   A detailed documentation of technical concepts and tutorials for
     developing own EvaluationProviders is given on the <span
     class="wikilink">[Development and Usage of EvaluationProvider
     Modules for Data Analysis
-    page](Development%20and%20Usage%20of%20EvaluationProvider%20Modules%20for%20Data%20Analysis/)</span>.
+    page](DevelopmentandUsageofEvaluationProviderModulesforDataAnalysis/)</span>.
 -   The collection of data from various sources onto an OGEMA-based
     evaluation server is organized with <span class="wikilink">[Remote
-    Supervision](/emote%20Supervision/)</span>.
+    Supervision](/Remote%20Supervision/)</span>.
 -   Providing external data bases as evaluation input via a DataProvider
     shall be documented on <span class="wikilink">[GaRoMultiEvalDataProvider -
     Integrate external data sources into the OGEMA evaluation
