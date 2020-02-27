@@ -93,7 +93,7 @@ These examples can be found in the public OGEMA repository on Github:
 class="wikiexternallink"><https://github.com/ogema/ogema/tree/public/src/drivers></span>
 
 -   <span
-    class="wikiexternallink">[Modbus](https://ogema-source.net/wiki/display/OGEMA/Modbus+combined)</span>:
+    class="wikiexternallink">[Modbus](Modbus+combined)</span>:
     A generic Modbus low-level driver, supporting both Modbus RTU and
     TCP. The driver is based on the channel manager. For every specific
     Modbus device type that shall be connected a dedicated high-level
@@ -101,40 +101,40 @@ class="wikiexternallink"><https://github.com/ogema/ogema/tree/public/src/drivers
     class="wikiexternallink">[drs485de-driver](https://ogema-source.net/wiki/display/OGEMA/drs485de-driver)</span>
     for a Modbus-based Smart Meter.
 -   <span
-    class="wikiexternallink">[ZWave](https://ogema-source.net/wiki/display/OGEMA/Z-Wave)</span>:
+    class="wikiexternallink">[ZWave](Z-Wave)</span>:
     a ZWave driver consisting of high- and low-level driver, based on
     the channel manager.
 -   <span
-    class="wikiexternallink">[Homematic](https://ogema-source.net/wiki/display/OGEMA/homematic)</span>:
+    class="wikiexternallink">[Homematic](homematic)</span>:
     a driver for the Homematic system (the driver is end of life,
     because the hardware dongle it is based on is no longer commercially
     available). Both low- and high-level drivers available. A new driver
     version working with the CCU2 central or Raspberry Pi Homematic
     board is available on Github in <span
-    class="wikiexternallink">[homematic-xmlrpc-hl](https://github.com/ogema/ogema/tree/public/src/drivers/homematic-xmlrpc-hl)</span>
+    class="wikiexternallink">[homematic-xmlrpc-hl](https://github.com/smartrplace/ogema/tree/public/src/drivers/homematic-xmlrpc-hl)</span>
     (high level driver) and <span
-    class="wikiexternallink">[homematic-xmlrpc-ll](https://github.com/ogema/ogema/tree/public/src/drivers/homematic-xmlrpc-lll)</span>
+    class="wikiexternallink">[homematic-xmlrpc-ll](https://github.com/smartrplace/ogema/tree/public/src/drivers/homematic-xmlrpc-lll)</span>
     (low level driver). A summery of the driver documentation and the
     options to extend this driver is provided as <span
     class="wikilink">[experimental
     tutorial](Homematic%20Driver%20Summary/)</span>.
     The official Documentation for the driver is provided <span
-    class="wikiexternallink">[here](https://ogema-source.net/wiki/display/OGEMA/Homematic+XML-RPC+high+level+driver)</span>.
+    class="wikiexternallink">[here](Homematic_XML-RPC_high_level_driver)</span>.
 
 See also <span
-class="wikiexternallink"><https://ogema-source.net/wiki/display/OGEMA/Public+Applications+and+Drivers></span>
+class="wikiexternallink"><Public_Applications_and_Drivers></span>
 
 Examples for Integrated Drivers
 ===============================
 
 -   <span class="wikiexternallink">[KNX
-    driver](https://github.com/ogema/ogema/tree/public/src/drivers/knx-driver)</span>:
+    driver](https://github.com/smartrplace/ogema/tree/public/src/drivers/knx-driver)</span>:
     performs read and control operations via a KNX IP-bridge.
 -   <span class="wikiexternallink">[OpenWeatherMap
-    connector](https://github.com/ogema/ogema/tree/public/src/drivers/openweathermap-connector)</span>:
+    connector](https://github.com/smartrplace/ogema/tree/public/src/drivers/openweathermap-connector)</span>:
     Reads weather forecast data via OpenWeatherMap API
 -   <span
-    class="wikiexternallink">[modbus-tcp-resource](https://github.com/ogema/ogema/tree/public/src/drivers/modbus-tcp-resource)</span>:
+    class="wikiexternallink">[modbus-tcp-resource](https://github.com/smartrplace/ogema/tree/public/src/drivers/modbus-tcp-resource)</span>:
     Variant of Modbus driver directly reading from / writing to
     resources
 -   <span
@@ -142,15 +142,15 @@ Examples for Integrated Drivers
     reads timeseries from csv files and stores them in a schedule, the
     OGEMA format for persistent timeseries
 -   <span
-    class="wikiexternallink">[sample-androiddriver](https://community.ogema-source.net/xwiki/bin/view/Tutorial%20Collection/Exame/)</span>:
+    class="wikiexternallink">[sample-androiddriver](ExampleAndroidDriver)</span>:
     illustrates the interaction between an Android app and the OGEMA
     gateway, via the OGEMA REST interface.
 -   <span class="wikiexternallink">[Remote REST
-    connector](https://ogema-source.net/wiki/display/OGEMA/Remote+REST+connector)</span>:
+    connector](Remote+REST+connector)</span>:
     A driver to connect to another OGEMA gateway via its REST interface.
     Integrated driver, not using the channel manager. Available in the
     OGEMA Github repository.
 -   <span class="wikilink">[Rexometer
-    driver](/xwiki/bin/view/Tutorial%20Collection/SDK%20Tutorial%20Overview%20Experimental/Rexometer%20Driver%20Tutorial/)</span>:
+    driver](Rexometer%20Driver%20Tutorial/)</span>:
     Driver to connect metering and sensor devices via a Rexometer radio
     network.
