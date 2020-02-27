@@ -260,18 +260,29 @@ MOTIONDETECTOR\_TRANSCEIVER (v2) @ 0009156999C396:1 HMIP-SWDO (v1) @
 0000D3C996014C MAINTENANCE (v1) @ 0000D3C996014C:0 SHUTTER\_CONTACT (v1)
 @ 0000D3C996014C:1</span>
 
-Use <span class="monospace">params &lt;address&gt;</span> to list all
+Use `params _address_` to describe all
 parameter sets for a single device/channel:  
-<span class="wikimodel-verbatim">G! hmip:params 0009156999C396:1
-//\*snip\* - list only VALUES here \[VALUES\] MOTION = {MIN=false,
-OPERATIONS=5, MAX=true, FLAGS=1, ID=MOTION, TYPE=BOOL, DEFAULT=false}
-\[VALUES\] RESET\_MOTION = {MIN=false, OPERATIONS=2, MAX=true, FLAGS=1,
-ID=RESET\_MOTION, TYPE=ACTION, DEFAULT=false} \[VALUES\] ILLUMINATION =
-{MIN=0.0, OPERATIONS=5, MAX=163830.0, FLAGS=1, ID=ILLUMINATION,
-TYPE=FLOAT, DEFAULT=0.0} \[VALUES\] MOTION\_DETECTION\_ACTIVE =
-{MIN=false, OPERATIONS=7, MAX=true, FLAGS=1,
-ID=MOTION\_DETECTION\_ACTIVE, TYPE=BOOL, DEFAULT=true,
-CONTROL=MOTIONDETECTOR\_SMI.INVISIBLE} //\*snip\*</span>
+
+~~~
+g! homematicip:params 002018A9A7D626:1 |grep VALUES
+[VALUES] VALVE_ADAPTION = {MIN=false, OPERATIONS=7, MAX=true, FLAGS=1, ID=VALVE_ADAPTION, TYPE=BOOL, DEFAULT=false}
+[VALUES] BOOST_TIME = {MIN=0, OPERATIONS=5, MAX=2048, FLAGS=1, ID=BOOST_TIME, TYPE=INTEGER, DEFAULT=0}
+[VALUES] PARTY_MODE = {MIN=false, OPERATIONS=5, MAX=true, FLAGS=1, ID=PARTY_MODE, TYPE=BOOL, DEFAULT=false, CONTROL=HEATING_CONTROL_HMIP.PARTY_MODE}
+[VALUES] SET_POINT_TEMPERATURE = {MIN=4.5, UNIT=°C, OPERATIONS=7, MAX=30.5, FLAGS=1, ID=SET_POINT_TEMPERATURE, TYPE=FLOAT, DEFAULT=4.5, CONTROL=HEATING_CONTROL_HMIP.SETPOINT}
+[VALUES] LEVEL_STATUS = {MIN=NORMAL, OPERATIONS=5, MAX=ERROR, FLAGS=1, ID=LEVEL_STATUS, TYPE=ENUM, DEFAULT=NORMAL, VALUE_LIST=[NORMAL, UNKNOWN, OVERFLOW, UNDERFLOW, ERROR]}
+[VALUES] PARTY_TIME_START = {MIN=2000_01_01 00:00, OPERATIONS=7, MAX=2255_12_31 23:55, FLAGS=1, ID=PARTY_TIME_START, TYPE=STRING, DEFAULT=2000_01_01 00:00, CONTROL=HEATING_CONTROL_HMIP.PARTY_TIME_START}
+[VALUES] CONTROL_MODE = {MIN=0, OPERATIONS=2, MAX=3, FLAGS=1, ID=CONTROL_MODE, TYPE=INTEGER, DEFAULT=0, CONTROL=HEATING_CONTROL_HMIP.CONTROL_MODE}
+~~~
+
+Parameter set values can be read with `hmip:readParams`:
+~~~
+g! homematicip:readParams 002018A9A7D626:1 SERVICE
+TEST_STATUS         0
+OS_VERSION          1.30.1
+APPLICATION_VERSION 1.0.20
+BOOTLOADER_VERSION  1.14.0
+HARDWARE_VERSION    3
+~~~
 
 (<span class="monospace">help</span> lists all available console
 commands)
@@ -294,20 +305,28 @@ filter events for unknown channels.
 
 You can start boost mode for standard homematic like this:
 
-*HomeMatic:set NEQ1006648:4 BOOST\_MODE true*
+`HomeMatic:set NEQ1006648:4 BOOST\_MODE true`
 
 Reading can be done for all values of a device like this:
 
-*HomeMatic:read NEQ1006648:4*
+`HomeMatic:read NEQ1006648:4`
 
 The global MASTER parameters of the device can be obtained when not
 specifying a channel:
 
-*HomeMatic:params NEQ1006648*
+`HomeMatic:params NEQ1006648`
 
-There is (probably) no possibility available yet to set such a parameter
-via the console. It can be done as Homematic driver extension as given
-in the example project, though.
+Some values may not be writeable with *set*, but must instead be modified as a parameter set with the *putParamset* method. The gogo shell directly supports maps, which is useful here, however some care must be taken to create parameters of the correct type (integers are usually created as Long):
+~~~bash
+g! addcommand "int" ((bundle 0) loadclass java.lang.Integer)
+g! homematicip:putparams 002018A9A7D626:1 VALUES [CONTROL_MODE=(int:valueOf 1)]
+g! homematicip:readvalue 002018A9A7D626:1 SET_POINT_MODE
+1
+g! homematicip:putparams 002018A9A7D626:1 VALUES [CONTROL_MODE=(int:valueOf 0)]
+g! homematicip:readvalue 002018A9A7D626:1 SET_POINT_MODE
+0
+~~~
+This is for the _HEATING\_CLIMATECONTROL\_TRANSCEIVER_ channel on a _HmIP-eTRV-B_ where _CONTROL\_MODE_ is not readable but its value is available in _SET\_POINT\_MODE_.
 
 The channels that have no data points are used for linking to other
 homematic devices. There is also an example in the sample project code
