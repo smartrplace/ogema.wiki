@@ -8,11 +8,11 @@ Top Public Pages
 ================
 
 -   <span class="wikilink">[Download and Install
-    SDK](/xwiki/bin/view/Main/Download/)</span>
+    SDK](Download)</span>
 -   <span class="wikilink">[SDK Tutorial
-    Overview](/xwiki/bin/view/Main/SDK%20Tutorial%20Overview/)</span>
+    Overview](SDK%20Tutorial%20Overview/)</span>
 -   <span class="wikilink">[Frequently Asked Questions
-    (FAQ)](/xwiki/bin/view/Main/FAQ/)</span>
+    (FAQ)](FAQ/)</span>
 -   <span class="wikiexternallink">[Known Issues of the
     SDK](https://github.com/ogema/ogema/issues)</span>
 -   <span class="wikiexternallink">[Get OGEMA Source Code on

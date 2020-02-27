@@ -10,7 +10,7 @@ unzip the file and run the top binary/executable file to start the
 installation. If your internet connection requires a Proxy, a few
 special configurations are required, see section <span
 class="wikilink">[Using a
-Proxy](/xwiki/bin/view/Main/Download/#HUsingaProxy)</span> below. If you
+Proxy](Download/#HUsingaProxy)</span> below. If you
 do not have yet Java installed you will get an error. In this case
 install a JDK right away from the <span class="wikiexternallink">[Oracle
 JDK download
@@ -168,7 +168,7 @@ Updates for the SDK are provided regularly, but they are not installed
 automatically as this requires a restart of the Eclipse environment. To
 search for updates in Eclipse, go to Help -&gt;Check for Updates:
 
-<img src="/xwiki/bin/download/Main/Download/WebHome/CheckForUpdates.png?width=600" width="600" alt="CheckForUpdates.png" />
+<img src="Pictures-community/CheckForUpdates.png?width=600" width="600" alt="CheckForUpdates.png" />
 
 You may be offered updates also for other components besides the OGEMA
 SDK Plugin. We recommend to install all updates available. As during the
@@ -181,7 +181,7 @@ Next
 ------------------------------------------------------------------------
 
 -   <span class="wikilink">[SDK tutorial
-    overview](/xwiki/bin/view/Main/SDK%20Tutorial%20Overview/)</span>:
+    overview](SDK%20Tutorial%20Overview/)</span>:
     start the OGEMA tutorial, download example applications and get
     hands-on information about programming OGEMA applications
 -   <span class="wikiexternallink">[OGEMA
