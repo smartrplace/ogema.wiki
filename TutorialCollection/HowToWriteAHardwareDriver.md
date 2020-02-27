@@ -9,12 +9,12 @@ two components, one that takes care of the low-level communication, and
 another one that is responsible for the integration of data into the
 OGEMA database. Example drivers can be found in the public OGEMA github
 repository (<span
-class="wikiexternallink"><https://github.com/ogema/ogema/tree/public/src/drivers></span>),
+class="wikiexternallink"><https://github.com/smartrplace/ogema/tree/public/src/drivers></span>),
 for instance for the Homematic, Zwave, ZigBee, or Modbus protocols, they
 can serve as references for driver development. Low level drivers can
 also interact with the OGEMA resource database via the generic
 ChannelMapper app if no high level driver is available, but this usually
-does not provide all resource structures required for app interaction.
+does not provide all resource structures required for app interaction. There is an additional repository for drivers that cannot be licensed under the Apache license in full due to dependencies with different lisensing requirements, see [OGEMA Non-ASL repository](https://github.com/ogema/ogema-nonasl).
 
 For drivers that only require simple interaction mechanisms outside
 OGEMA (e.g. HTTP requests, file system operations) the separation into
@@ -117,7 +117,7 @@ class="wikiexternallink"><https://github.com/ogema/ogema/tree/public/src/drivers
     (low level driver). A summery of the driver documentation and the
     options to extend this driver is provided as <span
     class="wikilink">[experimental
-    tutorial](/xwiki/bin/view/Tutorial%20Collection/SDK%20Tutorial%20Overview%20Experimental/Homematic%20Driver%20Summary/)</span>.
+    tutorial](Homematic%20Driver%20Summary/)</span>.
     The official Documentation for the driver is provided <span
     class="wikiexternallink">[here](https://ogema-source.net/wiki/display/OGEMA/Homematic+XML-RPC+high+level+driver)</span>.
 

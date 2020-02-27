@@ -46,17 +46,17 @@ Overview
     generate graphs for publications and presentations usually Python is
     used. See <span class="wikilink">[Analysis of EvaluationProvider
     Results with
-    Python](Analysisof%28Multi-%29EvaluationProviderResultswithPython/)</span>
+    Python](AnalysisWithPython/)</span>
     for details. If Microsoft Excel is used to finalize an evaluation
     calculation this is also sometimes used to generate relevant graphs.
 -   A detailed documentation of technical concepts and tutorials for
     developing own EvaluationProviders is given on the <span
     class="wikilink">[Development and Usage of EvaluationProvider
     Modules for Data Analysis
-    page](DevelopmentandUsageofEvaluationProviderModulesforDataAnalysis/)</span>.
+    page](DevelopmentAndUsageofEvaluationModules)</span>.
 -   The collection of data from various sources onto an OGEMA-based
     evaluation server is organized with <span class="wikilink">[Remote
-    Supervision](/Remote%20Supervision/)</span>.
+    Supervision](/RemoteSupervision/)</span>.
 -   Providing external data bases as evaluation input via a DataProvider
     shall be documented on <span class="wikilink">[GaRoMultiEvalDataProvider -
     Integrate external data sources into the OGEMA evaluation
@@ -65,7 +65,7 @@ Overview
     back and improve your gateway's state. In this page, you can learn
     its purpose, major eventslogs and short instruction to develop the
     eventlogs: <span class="wikiexternallink">[Evaluation
-    Logging](The%20OGEMA%20Evaluation%20framework/Evaluate%20Logging/)</span>
+    Logging](EvaluateLogging/)</span>
 
 Monitoring Overview
 ===================
@@ -109,7 +109,7 @@ following steps and considerations can be used to implement this:
     button in the bottom right area "Add KPI-pages offered by provider".
     When the button is pressed the respective pages are created and
     updated. See also <span class="wikilink">[Evaluation Offline Control
-    page](Evaluation%20Offline%20Control%20App/)</span>
+    page](EvaluationOfflineControlApp/)</span>
     regarding this topic.
 -   When new evaluation results are added to an EvaluationProvider
     usually also KPI pages have to be adapted - or sometimes an
