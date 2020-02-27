@@ -33,12 +33,12 @@ Overview
 
 -   Control of automated and manual evaluation usually is done with the
     <span class="wikilink">[Evaluation-offline-control
-    App](/xwiki/bin/view/Tutorial%20Collection/SDK%20Tutorial%20Overview%20Experimental/Evaluation%20Offline%20Control%20App/)</span>.
+    App](Evaluation%20Offline%20Control%20App/)</span>.
     The documentation how to use the evaluation is found there.
 -   Viewing data logged or collected via OGEMA can be done with several
     tools. There are various variants of the Schedule Viewer like the
     <span class="wikilink">[Timeseries Viewer
-    Expert](/xwiki/bin/view/Tutorial%20Collection/SDK%20Tutorial%20Overview%20Experimental/Timeseries%20Viewer%20Expert/)</span>.
+    Expert](Timeseries%20Viewer%20Expert/)</span>.
     The app <span
     class="wikiexternallink">[fendodb-grafana](https://github.com/smartrplace/fendodb/tree/master/fendodb-grafana)</span>
     can be used to show certain data rows with a defined period relative
@@ -46,44 +46,26 @@ Overview
     generate graphs for publications and presentations usually Python is
     used. See <span class="wikilink">[Analysis of EvaluationProvider
     Results with
-    Python](/xwiki/bin/view/Tutorial%20Collection/SDK%20Tutorial%20Overview%20Experimental/Analysis%20of%20%28Multi-%29EvaluationProvider%20Results%20with%20Python/)</span>
+    Python](Analysis%20of%20%28Multi-%29EvaluationProvider%20Results%20with%20Python/)</span>
     for details. If Microsoft Excel is used to finalize an evaluation
     calculation this is also sometimes used to generate relevant graphs.
 -   A detailed documentation of technical concepts and tutorials for
     developing own EvaluationProviders is given on the <span
     class="wikilink">[Development and Usage of EvaluationProvider
     Modules for Data Analysis
-    page](/xwiki/bin/view/Tutorial%20Collection/SDK%20Tutorial%20Overview%20Experimental/Development%20and%20Usage%20of%20EvaluationProvider%20Modules%20for%20Data%20Analysis/)</span>.
+    page](Development%20and%20Usage%20of%20EvaluationProvider%20Modules%20for%20Data%20Analysis/)</span>.
 -   The collection of data from various sources onto an OGEMA-based
     evaluation server is organized with <span class="wikilink">[Remote
-    Supervision](/xwiki/bin/view/Tutorial%20Collection/SDK%20Tutorial%20Overview%20Experimental/Remote%20Supervision/)</span>.
--   To configure alarming messaging is also highly relevant to the
-    Evaluation Framework. Central messaging documentation page: <span
-    class="wikiexternallink">[OGEMA Messaging
-    Configuration](https://community.ogema-source.net/xwiki/bin/view/Tutorial%20Collection/SDK%20Tutorial%20Overview%20Experimental/The%20OGEMA%20Evaluation%20framework/OGEMA%20Messaging%20Configuration/)</span>  
-    Existing basic documentation, but very short also on usage: <span
-    class="wikilink">[OGEMA Utilily Classes and Concepts
-    Reference](/xwiki/bin/view/Tutorial%20Collection/Optimize%20your%20OGEMA%20Development%20Experience/)</span>  
-    Mixed page for developers and users: <span
-    class="wikiexternallink">[OGEMA Messaging
-    (internal)](https://www.ogema-source.net/wiki/display/OGEMA/Messaging)</span>  
-    Probably outdated: <span class="wikiexternallink">[OGEMA Messaging
-    initial documentation
-    (internal)](https://www.ogema-source.net/wiki/display/OI/Messaging)</span>  
-    Some more information regarding configuration / debugging: <span
-    class="wikiexternallink">[Support Infrastructure and
-    Processes](https://www.ogema-source.net/wiki/display/SEMA/Support+Infrastructure+and+Processes)</span>
-    .
+    Supervision](/emote%20Supervision/)</span>.
 -   Providing external data bases as evaluation input via a DataProvider
-    is documented on <span class="wikilink">[GaRoMultiEvalDataProvider -
+    shall be documented on <span class="wikilink">[GaRoMultiEvalDataProvider -
     Integrate external data sources into the OGEMA evaluation
-    framework](/xwiki/bin/view/Tutorial%20Collection/SDK%20Tutorial%20Overview%20Experimental/GaRoMultiEvalDataProvider%3A%20Integrate%20external%20data%20sources%20into%20the%20OGEMA%20evaluation%20framework/)</span>
-     .
+    framework](GaRoMultiEvalDataProvider%3A%20Integrate%20external%20data%20sources%20into%20the%20OGEMA%20evaluation%20framework/)</span>.
 -   Evaluating the log-files of gateways is also very userful to look
     back and improve your gateway's state. In this page, you can learn
     its purpose, major eventslogs and short instruction to develop the
     eventlogs: <span class="wikiexternallink">[Evaluation
-    Logging](https://community.ogema-source.net/xwiki/bin/view/Tutorial%20Collection/SDK%20Tutorial%20Overview%20Experimental/The%20OGEMA%20Evaluation%20framework/Evaluate%20Logging/)</span>
+    Logging](The%20OGEMA%20Evaluation%20framework/Evaluate%20Logging/)</span>
 
 Monitoring Overview
 ===================
@@ -127,7 +109,7 @@ following steps and considerations can be used to implement this:
     button in the bottom right area "Add KPI-pages offered by provider".
     When the button is pressed the respective pages are created and
     updated. See also <span class="wikilink">[Evaluation Offline Control
-    page](/xwiki/bin/view/Tutorial%20Collection/SDK%20Tutorial%20Overview%20Experimental/Evaluation%20Offline%20Control%20App/)</span>
+    page](Evaluation%20Offline%20Control%20App/)</span>
     regarding this topic.
 -   When new evaluation results are added to an EvaluationProvider
     usually also KPI pages have to be adapted - or sometimes an
@@ -256,7 +238,7 @@ errors for every day in your period. The evaluation for the number of
 errors in a gateway in the period can be done in the same way but in the
 column after dates.
 
-<img src="/xwiki/bin/download/Tutorial%20Collection/SDK%20Tutorial%20Overview%20Experimental/The%20OGEMA%20Evaluation%20framework/WebHome/image-20190227161537-1.png?width=721&amp;height=331" width="721" height="331" alt="image-20190227161537-1.png" />
+<img src="image-20190227161537-1.png?width=721&amp;height=331" width="721" height="331" alt="image-20190227161537-1.png" />
 
 This is just one of the methods you can make an overview. If you have
 other methods, ideas or skills you can use them. With this date you can

@@ -166,9 +166,7 @@ Search and install updates
 
 Updates for the SDK are provided regularly, but they are not installed
 automatically as this requires a restart of the Eclipse environment. To
-search for updates in Eclipse, go to Help -&gt;Check for Updates:
-
-<img src="Pictures-community/CheckForUpdates.png?width=600" width="600" alt="CheckForUpdates.png" />
+search for updates in Eclipse, go to Help, the check for Updates:
 
 You may be offered updates also for other components besides the OGEMA
 SDK Plugin. We recommend to install all updates available. As during the

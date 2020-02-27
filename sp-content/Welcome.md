@@ -1,8 +1,5 @@
 This is the OGEMA SDK Wiki. It contains tutorials, installation
-instructions and useful links for developers of OGEMA apps. Further
-information about the OGEMA framework can be found on the <span
-class="wikiexternallink">[Wiki pages of the OGEMA
-Alliance](https://www.ogema-source.net/wiki)</span>.
+instructions and useful links for developers of OGEMA apps.
 
 Top Public Pages
 ================
