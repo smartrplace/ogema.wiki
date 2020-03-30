@@ -90,7 +90,7 @@ Examples for Low/High Level Drivers from the OGEMA Repository:
 
 These examples can be found in the public OGEMA repository on Github:
 <span
-class="wikiexternallink"><https://github.com/ogema/ogema/tree/public/src/drivers></span>
+class="wikiexternallink"><https://github.com/smartrplace/ogema/tree/public/src/drivers></span>
 
 -   <span
     class="wikiexternallink">[Modbus](Modbus+combined)</span>:
@@ -117,7 +117,7 @@ class="wikiexternallink"><https://github.com/ogema/ogema/tree/public/src/drivers
     (low level driver). A summery of the driver documentation and the
     options to extend this driver is provided as <span
     class="wikilink">[experimental
-    tutorial](Homematic%20Driver%20Summary/)</span>.
+    tutorial](HomematicDriverSummary/)</span>.
     The official Documentation for the driver is provided <span
     class="wikiexternallink">[here](Homematic_XML-RPC_high_level_driver)</span>.
 
@@ -151,6 +151,6 @@ Examples for Integrated Drivers
     Integrated driver, not using the channel manager. Available in the
     OGEMA Github repository.
 -   <span class="wikilink">[Rexometer
-    driver](Rexometer%20Driver%20Tutorial/)</span>:
+    driver](RexometerDriverTutorial/)</span>:
     Driver to connect metering and sensor devices via a Rexometer radio
     network.
