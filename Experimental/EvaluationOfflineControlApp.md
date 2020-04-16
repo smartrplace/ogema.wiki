@@ -113,7 +113,7 @@ GUI Pages in the Evaluation Offline Control App
     via the configuration page, such pages are implemented by class
     *KPIPageGWOverviewMultiKPI*. The pages offered there are hard coded.
     If such a page is offered by an evaluation provider via the method
-    *GaRoSingleEvalProvider.getPageDefinitionsOffered()* a buttron "Add
+    *GaRoSingleEvalProvider.getPageDefinitionsOffered()* a button "Add
     KPI-pages offered by provider" is shown at the bottom-right of the
     respective Evaluation Starter Page.
 -   For each such page implemented by class *KPIPageGWOverviewMultiKPI*

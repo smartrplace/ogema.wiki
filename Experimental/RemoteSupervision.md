@@ -45,34 +45,13 @@ example below.
 
 ### Configuration of File Transfer: Resource Database Backup
 
-The resource RundirBackup is of type <span
-class="wikiexternallink">[SCPDataCollectionAction](https://ogema-source.net/apidocsexperimental/org/ogema/model/action/SCPDataCollectionAction.html)</span>.
-It is processed by the app backup-install and it defines the
-transmission of the backup of the entire resource tree. It triggers the
-resAdmin configuration named DailyBackupToSend via the <span
-class="wikiexternallink">[ExtensionPoint mechanism via OGEMA
-Action](https://community.ogema-source.net/xwiki/bin/view/Tutorial%20Collection/SDK%20Tutorial%20Overview%20Experimental/App%20Interaction/)</span>.
-The address configured here is also somehow used by
-remotesupervision-util to find out the server address. The file system
-path given in both configuration resources (in the example below
-data/semabox\_01/extBackup) contains a backup of the resource data base
-in form of unzipped .ogx files. This is overwritten daily. The zipping
-naming to generalBackup&lt;Date\_Time&gt;.zip is performed in the app
-backup-install-v2 that also sends the file via SCP.
+The resource RundirBackup is of type [SCPDataCollectionAction](https://ogema-source.net/apidocsexperimental/org/ogema/model/action/SCPDataCollectionAction.html). It is processed by the app backup-install-v2 and it defines the transmission of the backup of the entire resource tree. It triggers the resAdmin configuration named DailyBackupToSend via the [ExtensionPoint mechanism via OGEMA Action](https://community.ogema-source.net/xwiki/bin/view/Tutorial%20Collection/SDK%20Tutorial%20Overview%20Experimental/App%20Interaction/). The address configured here is also somehow used by remotesupervision-util to find out the server address. The file system path given in both configuration resources (in the example below data/semabox\_01/extBackup) contains a backup of the resource data base in form of unzipped .ogx files. This is overwritten daily. The zipping to the file generalBackup&lt;Date\_Time&gt;.zip is performed in the app backup-install-v2 that also sends the file via SCP.<br>
+Note that sending the data is retriggered every time the bundle backup-install-v2 is restarted if the demand to the configuration resource of type SCPDataCollectionAction is satisfied. If the property *org.smartrplace.backup-install.retardation* is not set then registration of the resource and the connection trigger is retarded by 15 minutes (!), so if you want to use this for testing either set the property or be patient.
+Currently in sema the resources are configured for transmission of resource backups every 12 hours.
 
-Currently in sema the resources are configured for transmission of
-resource backups every 12 hours.
+Note that until approx. 11/2018 the messages generated via the OGEMA / SLF4J logger from the &lt;rundir&gt;/logs directory were also transferred as Zip-file. This was triggered by the resource EventLogBackup, also of type SCPDataCollectionAction and also processed by the app backup-install. The usage of this mechanism is not recommended anymore. Instead event logs are transferred with the log-transfer app that also organizes transfer of data logs.
 
-Note that until approx. 11/2018 the messages generated via the OGEMA /
-SLF4J logger from the &lt;rundir&gt;/logs directory were also
-transferred as Zip-file. This was triggered by the resource
-EventLogBackup, also of type SCPDataCollectionAction and also processed
-by the app backup-install. The usage of this mechanism is not
-recommended anymore. Instead event logs are transferred with the
-log-transfer app that also organizes transfer of data logs.
-
-The following structure gives an overview on the configurations required
-besides the RemoteSupeversionList:
+The following structure gives an overview on the configurations required besides the RemoteSupeversionList:
 
 ![RundirBackup.png](/xwiki/bin/download/Tutorial%20Collection/SDK%20Tutorial%20Overview%20Experimental/Remote%20Supervision/WebHome/RundirBackup.png)
 
