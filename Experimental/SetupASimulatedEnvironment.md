@@ -1,6 +1,6 @@
 In the tutorial you have learnt how to develop an OGEMA application and
 <span class="wikilink">[how to test it with
-simulation](/xwiki/bin/view/Tutorial%20Collection/Using%20OGEMA%20Simulation/)</span>.
+simulation](/OGEMA-Simulation/)</span>.
 When you have an OGEMA gateway in operation you can also setup a
 simulation that contains all the resources of your real OGEMA gateway
 and most of the applications.
@@ -33,20 +33,19 @@ should get a backup of the resources on you real OGEMA gateway:
     replay-on-clean directory of your development rundir (do not include
     any subdirectories that may occur in the zip file). Remove/overwrite
     any files that were in the replay-on-clean directory before.
--   Note: In the config/ogema.properties file of the Rundir Extension
-    Package the following properties should be set to automatically
-    start a simulation of your Homematic thermostats, TH-sensors and
-    window sensors:  
+-   Note: In the config/ogema.properties file of the Rundir Extension Package the following properties should be set to automatically start a simulation of the devices for which the DeviceHandlerProvider defines a simulation, set
+    ```
+	org.ogema.devicefinder.api.simulateRemoteGateway=true    
+    ```
+    If you use this do NOT set org.ogema.sim.simulateRemoteGateway = true anymore! If the old configuration was set before you should delete the resource *OGEMASimulationConfiguration* once and restart to delete the configurations created via the old configuration.
+    <br><br>
+    Old version: To start a simulation of your Homematic thermostats, TH-sensors and window sensors set:  
+    ```
     org.ogema.sim.simulateRemoteGateway = true  
-    \#set delay for supporting apps to let simulation start up (in ms),
-    zero or negative means "wait for replay-on-clean"  
+    #set delay for supporting apps to let simulation start up (in ms), zero or negative means "wait for replay-on-clean"  
     org.ogema.sim.simulationdelay = -2000  
-    If you want to start without the clean option later on you may want
-    to remove the simulateRemoteGateway property. We recommend to wait
-    until the console does not present more start-up messages for some
-    seconds before you go on as setting up all the simulated resources
-    is only done after the delay. If you set up the delay too short the
-    creation procedure may not find everything required.
+	```
+    If you want to start without the clean option later on you may want to remove the simulateRemoteGateway property. We recommend to wait until the console does not present more start-up messages for some seconds before you go on as setting up all the simulated resources is only done after the delay. If you set up the delay too short the creation procedure may not find everything required.
 -   You can now add your own application to the config.xml file and
     start the rundir as described in the tutorial for the stdRundir.
 -   When your app works as desired in yout development environment,
