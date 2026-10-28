@@ -143,3 +143,11 @@ Tips for using Git
 
     E..g. for new OGEMA server:
     git remote set-url origin
+    
+## Wechsel auf SSH-Remote von HTTPS-Remote:
+z.B: für https://gitlab.com/smartrplace/smartrplace-api.wiki.git
+Eingabe von:
+```
+cd ~/git/smartrplace-api.wiki
+git remote set-url origin git@gitlab.com:smartrplace/smartrplace-api.wiki.git
+```
